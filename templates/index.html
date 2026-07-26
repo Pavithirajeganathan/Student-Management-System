@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System - Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">🎓 EduDash</div>
+  <div class="nav-item active" data-page="students">📋 Students</div>
+  <div class="nav-item" data-page="reports">📊 Reports</div>
+  <div class="nav-item" data-page="departments">🏛️ Departments</div>
+  <div class="nav-item" data-page="settings">⚙️ Settings</div>
+  <div class="sidebar-footer">Student Management System</div>
+</aside>
+
+<div class="main">
+
+  <div class="page" id="page-students">
+    <div class="topbar">
+      <div>
+        <h1>Student Dashboard</h1>
+        <p>Manage all student records in one place</p>
+      </div>
+      <div class="pill">⚡ Live</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-pill p1"><div class="num" id="statTotal">0</div><div class="lbl">Total Students</div></div>
+      <div class="stat-pill p2"><div class="num" id="statAvg">0</div><div class="lbl">Average Marks</div></div>
+      <div class="stat-pill p3"><div class="num" id="statDept">0</div><div class="lbl">Departments</div></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="formTitle">➕ Add New Student</h2>
+      <form id="studentForm">
+        <div class="form-grid">
+          <div class="form-group"><label>Name *</label><input type="text" id="name" placeholder="Enter full name" required></div>
+          <div class="form-group"><label>Roll No *</label><input type="text" id="roll_no" placeholder="e.g. 21CS045" required></div>
+          <div class="form-group"><label>Department *</label><input type="text" id="department" placeholder="e.g. Computer Science" required></div>
+          <div class="form-group">
+            <label>Year *</label>
+            <select id="year" required>
+              <option value="">Select Year</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="student@email.com"></div>
+          <div class="form-group"><label>Phone</label><input type="text" id="phone" placeholder="10-digit number"></div>
+          <div class="form-group"><label>Marks</label><input type="number" id="marks" placeholder="0-100" min="0" max="100"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-add" id="submitBtn">Add Student</button>
+          <button type="button" class="btn btn-cancel" id="cancelBtn" style="display:none;">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="search-row">
+        <h2 style="margin:0;">Student Records</h2>
+        <input type="text" id="searchBox" placeholder="🔍 Search name, roll no, department...">
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+      <p class="empty-state" id="emptyState" style="display:none;">No students found. Add your first student above! 🚀</p>
+    </div>
+  </div>
+
+  <div class="page" id="page-reports" style="display:none;">
+    <div class="topbar">
+      <div>
+        <h1>Reports</h1>
+        <p>Performance breakdown and top scorers</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🏛️ Department-wise Breakdown</h2>
+      <div id="deptReportList" class="report-list"></div>
+    </div>
+
+    <div class="panel">
+      <h2>📅 Year-wise Distribution</h2>
+      <div id="yearReportList" class="report-list"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🏆 Top 5 Students</h2>
+      <div id="topStudentsList" class="report-list"></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-departments" style="display:none;">
+    <div class="topbar">
+      <div>
+        <h1>Departments</h1>
+        <p>All departments and their student counts</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="cards-grid" id="deptCardsGrid"></div>
+      <p class="empty-state" id="deptEmptyState" style="display:none;">No departments yet. Add students to see them here.</p>
+    </div>
+  </div>
+
+  <div class="page" id="page-settings" style="display:none;">
+    <div class="topbar">
+      <div>
+        <h1>Settings</h1>
+        <p>Manage your data</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>⬇️ Export Data</h2>
+      <p class="settings-desc">Download all student records as a CSV file (opens in Excel).</p>
+      <button class="btn btn-add" id="exportBtn">Export as CSV</button>
+    </div>
+
+    <div class="panel">
+      <h2>🗑️ Reset Data</h2>
+      <p class="settings-desc">Permanently delete all student records. This cannot be undone.</p>
+      <button class="btn btn-danger" id="resetBtn">Clear All Students</button>
+    </div>
+
+    <div class="panel">
+      <h2>ℹ️ About</h2>
+      <p class="settings-desc">Student Management System — built with Flask, SQLite, HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
